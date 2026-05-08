@@ -1,0 +1,11 @@
+--- src/lib/components/layout/Header.svelte
++++ src/lib/components/layout/Header.svelte
+@@ -46,6 +46,8 @@
+	<div class="flex items-center gap-3">
+		<button
+			class="relative flex size-8 items-center justify-center rounded text-[#93a9c8] transition-colors hover:bg-[#243347] hover:text-white"
++			aria-label={$t('header.notifications')}
++			title={$t('header.notifications')}
+		>
+			<Bell class="h-5 w-5" />
+			<span

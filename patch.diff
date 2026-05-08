@@ -1,0 +1,14 @@
+--- src/lib/locales/en.json
++++ src/lib/locales/en.json
+@@ -14,7 +14,10 @@
+		"user": "User",
+		"logout": "Log Out",
+		"loggedOut": "Logged out successfully",
+-		"sessionExpired": "Session expired. Please log in again."
++		"sessionExpired": "Session expired. Please log in again.",
++		"notifications": "Notifications",
++		"userMenu": "User Menu",
++		"closeDropdown": "Close Dropdown"
+	},
+	"login": {
+		"welcomeBack": "Welcome back",
