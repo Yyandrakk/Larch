@@ -47,6 +47,8 @@
 	<div class="flex items-center gap-3">
 		<button
 			class="relative flex size-8 items-center justify-center rounded text-[#93a9c8] transition-colors hover:bg-[#243347] hover:text-white"
+			aria-label={$t('header.notifications')}
+			title={$t('header.notifications')}
 		>
 			<Bell class="h-5 w-5" />
 			<span
@@ -59,6 +61,9 @@
 		<div class="relative">
 			<button
 				onclick={toggleDropdown}
+				aria-label={$t('header.userMenu')}
+				aria-expanded={dropdownOpen}
+				aria-haspopup="menu"
 				class="flex items-center gap-2 rounded-full py-1 pr-2 pl-1 transition-colors hover:bg-[#243347]"
 			>
 				{#if photoUrl}
@@ -104,6 +109,7 @@
 		onkeydown={(e) => {
 			if (e.key === 'Escape') closeDropdown();
 		}}
+		aria-label={$t('header.closeDropdown')}
 		role="button"
 		tabindex="0"
 	></div>
