@@ -2,6 +2,7 @@
 	import { invoke } from '@tauri-apps/api/core';
 	import { t } from 'svelte-i18n';
 	import { ChevronDown, LogOut, Bell } from '@lucide/svelte';
+	import * as Tooltip from '$lib/components/ui/tooltip';
 	import { CMD_LOGOUT } from '$lib/commands.svelte';
 	import { toast } from 'svelte-sonner';
 	import {
@@ -45,20 +46,29 @@
 	<div class="flex flex-1 items-center gap-4"></div>
 
 	<div class="flex items-center gap-3">
-		<button
-			class="relative flex size-8 items-center justify-center rounded text-[#93a9c8] transition-colors hover:bg-[#243347] hover:text-white"
-		>
-			<Bell class="h-5 w-5" />
-			<span
-				class="absolute top-1.5 right-1.5 size-2 rounded-full border-2 border-[#111822] bg-[#196ee6]"
-			></span>
-		</button>
+		<Tooltip.Root>
+			<Tooltip.Trigger
+				aria-label={$t('header.notifications')}
+				class="relative flex size-8 items-center justify-center rounded text-[#93a9c8] transition-colors hover:bg-[#243347] hover:text-white"
+			>
+				<Bell class="h-5 w-5" />
+				<span
+					class="absolute top-1.5 right-1.5 size-2 rounded-full border-2 border-[#111822] bg-[#196ee6]"
+				></span>
+			</Tooltip.Trigger>
+			<Tooltip.Content>
+				<p>{$t('header.notifications')}</p>
+			</Tooltip.Content>
+		</Tooltip.Root>
 
 		<div class="mx-1 h-6 w-px bg-[#243347]"></div>
 
 		<div class="relative">
 			<button
 				onclick={toggleDropdown}
+				aria-haspopup="menu"
+				aria-expanded={dropdownOpen}
+				aria-label={$t('header.userMenu')}
 				class="flex items-center gap-2 rounded-full py-1 pr-2 pl-1 transition-colors hover:bg-[#243347]"
 			>
 				{#if photoUrl}
