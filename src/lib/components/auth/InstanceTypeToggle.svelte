@@ -8,12 +8,13 @@
 	}>();
 </script>
 
-<div class="flex flex-col gap-2">
-	<label
+<div class="flex flex-col gap-2" role="radiogroup" aria-labelledby="instance-type-label">
+	<div
+		id="instance-type-label"
 		class="text-xs font-medium tracking-wider text-gray-500 uppercase dark:text-[var(--login-muted)]"
 	>
 		{$t('login.instanceType')}
-	</label>
+	</div>
 	<div class="relative flex h-10 w-full items-center rounded-lg bg-gray-100 p-1 dark:bg-[#0f151e]">
 		<label
 			class="group relative flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[4px] py-1 text-sm font-medium transition-all hover:text-gray-900 dark:hover:text-white"
