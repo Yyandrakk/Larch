@@ -1,3 +1,4 @@
+import { sanitizeHtml } from '$lib/sanitize';
 import { transformImageUrls } from '$lib/utils/image-auth';
 
 function escapeHtml(text: string): string {
@@ -53,5 +54,5 @@ export function renderMarkdown(text: string): string {
 		// Line breaks
 		.replace(/\n/g, '<br>');
 
-	return transformImageUrls(html);
+	return transformImageUrls(sanitizeHtml(html));
 }
