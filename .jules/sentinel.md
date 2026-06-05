@@ -15,3 +15,9 @@
 **Vulnerability:** The `sanitizeHtml` function was adding and removing a DOMPurify hook on every call. `DOMPurify.removeHook` removes _all_ hooks for a given entry point, potentially disabling other security hooks and causing race conditions.
 **Learning:** DOMPurify hooks modify the global instance. Adding/removing them dynamically is unsafe in a modular application.
 **Prevention:** Register DOMPurify hooks once at the module top-level (on import) to ensure they are permanently active and do not interfere with other components.
+
+## 2025-05-18 - Client-Side Markdown Parsing XSS
+
+**Vulnerability:** The local `renderMarkdown` function applied HTML escaping first, but then used simple regex to replace markdown with HTML tags. If an attacker created a malicious markdown payload like `[link](http://example.com"onmouseover="alert(1))`, the quote character would be injected into the `href` attribute, breaking out of it and allowing XSS execution, despite the initial escaping.
+**Learning:** Escaping HTML characters in plain text does not protect against attribute injection if the subsequent regex replacements construct HTML tags dynamically from the parsed input. The final generated HTML must always be passed through a dedicated HTML sanitizer.
+**Prevention:** Always run the final HTML string through `sanitizeHtml` (DOMPurify) before returning or rendering it via `{@html}`, regardless of how it was generated or if preliminary escaping was performed.
