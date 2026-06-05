@@ -1,0 +1,3 @@
+## 2024-05-24 - Navigation Button Accessibility
+**Learning:** Icon-only navigation buttons and user profile dropdowns often lack sufficient context for screen readers. Using `aria-expanded` and `aria-haspopup` is critical for dropdowns, while `aria-current="page"` is essential for indicating active sidebar navigation states. Svelte handles `undefined` attribute values gracefully by removing the attribute entirely, which is perfect for conditional `aria-current`.
+**Action:** When creating or modifying layout navigation components, ensure `aria-label`, `title`, and appropriate state attributes (`aria-current`, `aria-expanded`) are included and properly tied to localization files.
