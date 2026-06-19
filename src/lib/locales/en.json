@@ -15,6 +15,8 @@
 	},
 	"header": {
 		"user": "User",
+		"userMenu": "User Menu",
+		"notifications": "Notifications",
 		"logout": "Log Out",
 		"loggedOut": "Logged out successfully",
 		"sessionExpired": "Session expired. Please log in again."

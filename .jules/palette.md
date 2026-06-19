@@ -1,0 +1,4 @@
+## 2024-05-24 - [Layout Navigation Accessibility]
+
+**Learning:** Svelte layout components like Header and Sidebar need strict adherence to WAI-ARIA patterns. Icon-only buttons lack inherent descriptions, user profile dropdown toggles need expansion states (`aria-expanded`) and pop-up roles (`aria-haspopup="menu"`), and current navigation indicators should be semantically marked using `aria-current="page"` instead of just visual styling changes. Setting attributes like `aria-current` to `undefined` dynamically removes the attribute from the DOM in Svelte, matching a11y specifications perfectly.
+**Action:** Always verify icon-only buttons have localized `aria-label` and `title` attributes. Provide explicit ARIA roles for custom interactive patterns like menus. Leverage `aria-current="page"` (with `undefined` fallback) for all primary navigation items.
