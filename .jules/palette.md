@@ -1,0 +1,4 @@
+## 2026-07-03 - Layout Navigation Accessibility Patterns
+
+**Learning:** Proper accessibility in global layout components like Headers and Sidebars requires setting specific state attributes. Setting `aria-current` to undefined when an element is not active removes the attribute entirely, which matches a11y specifications perfectly. Custom dropdowns built with buttons need `aria-expanded` and `aria-haspopup` for screen readers to properly announce their behavior. Finally, enabling global Tooltips requires placing the `<TooltipProvider>` high up in the layout component hierarchy, such as in `AppShell.svelte`.
+**Action:** Always verify `aria-current="page"` vs `undefined` for active layout navigation, provide explicit `aria-label` / `title` on icon-only global action buttons, and ensure layout wrappers contain a tooltips provider to facilitate small UX enhancements later.
